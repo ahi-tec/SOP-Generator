@@ -1,195 +1,344 @@
-# 🏭 SOP Generator
+# AI SOP Generator
 
-> Hệ thống quản lý và tạo tài liệu quy trình (SOP) thông minh với AI — dành cho môi trường sản xuất và vận hành công nghiệp.
+> Hệ thống tạo và quản lý tài liệu quy trình (SOP) thông minh với AI — dành cho môi trường sản xuất và vận hành công nghiệp.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.2-black?logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791?logo=postgresql&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791?logo=postgresql&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
-## 📖 Giới thiệu
+## Giới thiệu
 
-**SOP Generator** là ứng dụng web nội bộ giúp tự động hóa việc soạn thảo tài liệu quy trình chuẩn (SOP — Standard Operating Procedure), Hướng dẫn công việc (Work Instruction), Checklist kiểm tra và Tài liệu đào tạo thông qua mô hình ngôn ngữ lớn (Azure OpenAI).
+**AI SOP Generator** là ứng dụng web nội bộ giúp tự động hóa việc soạn thảo tài liệu quy trình chuẩn (SOP), Hướng dẫn công việc (Work Instruction), Checklist kiểm tra và Tài liệu đào tạo thông qua mô hình ngôn ngữ lớn (Azure OpenAI).
 
-Thay vì soạn thảo thủ công tốn nhiều giờ, người dùng chỉ cần cung cấp thông tin cơ bản qua wizard 5 bước, hệ thống sẽ tạo ra nội dung đầy đủ, chuẩn hóa theo mẫu của tổ chức, hỗ trợ đa ngôn ngữ và tích hợp quy trình phê duyệt.
+Thay vì mất nhiều giờ soạn thảo thủ công, người dùng chỉ cần cung cấp thông tin cơ bản qua 5 bước đơn giản — hệ thống tạo ra nội dung chuẩn, đúng mẫu, đa ngôn ngữ, và tích hợp quy trình phê duyệt.
+
+> **Tài liệu này dành cho bản build sẵn (pre-built).** Bạn không cần cài đặt Node.js development tools, chỉ cần Node.js runtime và PostgreSQL.
 
 ---
 
-## ✨ Tính năng
+## Tính năng
 
 ### 🤖 Tạo tài liệu bằng AI
-- Wizard 5 bước: chọn loại → nhập thông tin → xem trước → chỉnh sửa → lưu
-- Hỗ trợ 4 loại: **SOP**, **Work Instruction**, **Checklist**, **Training Guide**
+- Wizard 5 bước: chọn loại → nhập thông tin → nội dung nguồn → xem trước → lưu
+- 4 loại tài liệu: **SOP**, **Work Instruction**, **Checklist**, **Training Guide**
 - Ngôn ngữ: **Tiếng Việt**, **Tiếng Anh**, **Song ngữ**
-- Upload tài liệu nguồn (DOCX, Excel) để AI tham chiếu
+- Upload file DOCX / Excel làm tài liệu tham chiếu cho AI
 
 ### 📋 Quản lý tài liệu
-- Lọc theo trạng thái và phòng ban
-- Lịch sử phiên bản đầy đủ
-- Xuất DOCX và Excel
+- Danh sách tài liệu với bộ lọc theo trạng thái và phòng ban
+- Lịch sử phiên bản đầy đủ (version history)
+- Xuất file **Word (.docx)** và **Excel (.xlsx)**
 - Vòng đời: `DRAFT → SUBMITTED → UNDER_REVIEW → APPROVED → ARCHIVED`
 
 ### ✅ Quy trình phê duyệt
-- Gửi phê duyệt theo phòng ban
-- Tích hợp Power Automate (thông báo & callback)
-- Timeline theo dõi trạng thái
+- Gửi tài liệu cho người phê duyệt theo phòng ban
+- Tích hợp **Power Automate** để gửi thông báo và nhận kết quả
+- Timeline theo dõi lịch sử phê duyệt / từ chối
 
 ### 👥 Phân quyền theo vai trò
 
 | Vai trò | Quyền hạn |
 |---------|-----------|
-| **ADMIN** | Toàn quyền, quản lý người dùng và cấu hình hệ thống |
+| **ADMIN** | Toàn quyền — quản lý người dùng, phòng ban, cấu hình |
 | **AUTHOR** | Tạo, chỉnh sửa, gửi phê duyệt tài liệu |
 | **APPROVER** | Phê duyệt hoặc từ chối tài liệu |
 | **VIEWER** | Chỉ xem tài liệu đã được phê duyệt |
 
-### 🗂️ Mẫu tài liệu (Templates)
-- Tạo template chuẩn hóa theo phòng ban
-- Tái sử dụng cấu trúc cho nhiều tài liệu
+### 🔗 Tích hợp (tùy chọn)
 
-### 🔗 Tích hợp
-| Hệ thống | Mô tả |
-|----------|-------|
-| **Azure OpenAI** | Engine AI tạo nội dung (fallback: mock provider) |
-| **Microsoft Entra ID** | Đăng nhập SSO (fallback: credentials) |
-| **SharePoint** | Đọc tài liệu nguồn từ thư viện (fallback: mock) |
-| **Power Automate** | Workflow phê duyệt tự động (fallback: mock) |
+| Hệ thống | Mô tả | Khi chưa cấu hình |
+|----------|-------|-------------------|
+| Azure OpenAI | Tạo nội dung SOP bằng AI | Dùng **Mock AI** (nội dung mẫu) |
+| Microsoft Entra ID | Đăng nhập SSO | Dùng **đăng nhập bằng mật khẩu** |
+| SharePoint | Đồng bộ tài liệu | Dùng **Mock SharePoint** |
+| Power Automate | Workflow phê duyệt | Dùng **Mock workflow** |
 
 ---
 
-## 🛠️ Yêu cầu hệ thống
+## Yêu cầu hệ thống
 
-| Phần mềm | Phiên bản |
-|----------|-----------|
-| Node.js | **20+** |
-| PostgreSQL | **14+** |
-| npm | **9+** |
+| Phần mềm | Phiên bản tối thiểu |
+|----------|---------------------|
+| **Node.js** | 20 LTS trở lên |
+| **PostgreSQL** | 14 trở lên |
+
+> Không cần npm, không cần cài thêm package — tất cả đã được đóng gói trong bản build.
 
 ---
 
-## 🚀 Cài đặt
+## Cài đặt
 
-### 1. Clone & cài dependencies
+### Bước 1 — Tải bản build
 
-```bash
-git clone https://github.com/ahi-tec/SOP-Generator.git
-cd sop-generator
-npm install
+Tải và giải nén file release (VD: `sop-generator-v1.x.zip`). Cấu trúc sau khi giải nén:
+
+```
+sop-generator/
+├── .next/              ← Ứng dụng đã biên dịch
+├── node_modules/       ← Runtime dependencies (đã đóng gói)
+├── public/             ← Ảnh, icons tĩnh
+├── prisma/             ← Schema và migration database
+├── server.js           ← Entry point khởi động server
+├── package.json
+└── .env.example        ← Mẫu cấu hình
 ```
 
-### 2. Cấu hình môi trường
+### Bước 2 — Chuẩn bị PostgreSQL
 
-```bash
-cp .env.example .env
-```
+Tạo database mới:
 
-Chỉnh sửa `.env`:
-
-```env
-# Bắt buộc
-DATABASE_URL="postgresql://postgres:password@localhost:5432/sop_generator"
-AUTH_SECRET="<32-char-random-string>"
-AUTH_URL="http://localhost:3000"
-AUTH_TRUST_HOST=true
-
-# Azure OpenAI (tuỳ chọn — nếu không có sẽ dùng mock)
-OPENAI_API_URL="https://your-endpoint/api/chat/completions"
-OPENAI_AUTH_MODE="headers"
-OPENAI_MODEL="gpt-4.1-mini"
-CLIENT_ID=""
-CLIENT_SECRET=""
-
-# Microsoft Entra ID SSO (tuỳ chọn)
-AUTH_MICROSOFT_ENTRA_ID=""
-AUTH_MICROSOFT_ENTRA_SECRET=""
-AUTH_MICROSOFT_ENTRA_TENANT_ID=""
-
-# SharePoint (tuỳ chọn)
-SHAREPOINT_TENANT_ID=""
-SHAREPOINT_CLIENT_ID=""
-SHAREPOINT_CLIENT_SECRET=""
-SHAREPOINT_SITE_ID=""
-SHAREPOINT_DRIVE_ID=""
-
-# Power Automate (tuỳ chọn)
-POWER_AUTOMATE_APPROVAL_URL=""
-```
-
-Tạo `AUTH_SECRET`:
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```sql
+CREATE DATABASE sop_generator;
 ```
 
 <details>
-<summary>Khởi động PostgreSQL bằng Docker</summary>
+<summary>Dùng Docker (nếu chưa có PostgreSQL)</summary>
 
 ```bash
 docker run -d \
   --name sop-db \
-  -e POSTGRES_PASSWORD=password \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=your_password \
   -e POSTGRES_DB=sop_generator \
   -p 5432:5432 \
+  --restart unless-stopped \
   postgres:16
 ```
 
 </details>
 
-### 3. Khởi tạo database
+### Bước 3 — Tạo file cấu hình
+
+Sao chép file mẫu:
 
 ```bash
-npm run db:migrate   # Chạy migration
-npm run db:seed      # Seed tài khoản demo + dữ liệu mẫu
+# Linux / macOS
+cp .env.example .env
+
+# Windows
+copy .env.example .env
 ```
 
-### 4. Chạy ứng dụng
+Mở file `.env` và điền thông tin:
+
+```env
+# ── Bắt buộc ─────────────────────────────────────────────────────────────────
+DATABASE_URL="postgresql://postgres:your_password@localhost:5432/sop_generator"
+AUTH_SECRET="<chuỗi ngẫu nhiên 32+ ký tự — xem hướng dẫn bên dưới>"
+AUTH_URL="http://your-server-ip-or-domain:3000"
+AUTH_TRUST_HOST=true
+
+# ── Azure OpenAI (bỏ trống để dùng Mock AI) ──────────────────────────────────
+# OPENAI_API_URL="https://your-endpoint/api/chat/completions"
+# OPENAI_AUTH_MODE="headers"
+# OPENAI_MODEL="gpt-4.1-mini"
+# CLIENT_ID="your-client-id"
+# CLIENT_SECRET="your-client-secret"
+
+# ── Microsoft Entra ID SSO (bỏ trống để dùng đăng nhập mật khẩu) ─────────────
+# AUTH_MICROSOFT_ENTRA_ID="your-entra-client-id"
+# AUTH_MICROSOFT_ENTRA_SECRET="your-entra-secret"
+# AUTH_MICROSOFT_ENTRA_TENANT_ID="your-tenant-id"
+```
+
+**Tạo `AUTH_SECRET`:**
 
 ```bash
-npm run dev          # Development: http://localhost:3000
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
----
-
-## 🔑 Tài khoản demo
-
-| Email | Mật khẩu | Vai trò |
-|-------|----------|---------|
-| `admin@company.com` | `Admin@123` | ADMIN |
-
----
-
-## 📦 Triển khai Production
+### Bước 4 — Khởi tạo cơ sở dữ liệu
 
 ```bash
-npm run build
+# Tạo tất cả bảng trong database
+node node_modules/.bin/prisma migrate deploy --schema=./prisma/schema.prisma
 
-# Copy static assets (bắt buộc)
-cp -r .next/static .next/standalone/.next/static
-cp -r public .next/standalone/public
+# Tạo dữ liệu mẫu (tài khoản demo, phòng ban, template)
+node node_modules/.bin/prisma db seed
 ```
 
-Copy thư mục `.next/standalone/` sang máy chủ đích, sau đó:
+> Nếu gặp lỗi seed, dùng lệnh thay thế:
+> ```bash
+> node node_modules/.bin/tsx prisma/seed.ts
+> ```
+
+### Bước 5 — Khởi động ứng dụng
 
 ```bash
 node server.js
 ```
 
-> Máy chủ đích chỉ cần **Node.js 20+** — không cần npm hay `node_modules` đầy đủ.
+Mở trình duyệt: **http://your-server:3000**
 
 ---
 
-## 🧑‍💻 Scripts
+## Tài khoản đăng nhập ban đầu
 
-| Lệnh | Mô tả |
-|------|-------|
-| `npm run dev` | Dev server với hot reload |
-| `npm run build` | Build production |
-| `npm start` | Chạy production server |
-| `npm run lint` | Kiểm tra ESLint |
-| `npm run typecheck` | Kiểm tra TypeScript |
-| `npm run test` | Chạy unit tests (Vitest) |
-| `npm run db:migrate` | Chạy Prisma migration |
-| `npm run db:push` | Push schema (dev only) |
-| `npm run db:seed` | Seed dữ liệu mẫu |
-| `npm run db:studio` | Mở Prisma Studio (GUI) |
+Sau khi seed, ba tài khoản demo được tạo sẵn:
+
+| Email | Mật khẩu | Vai trò |
+|-------|----------|---------|
+| `admin@company.com` | `Admin@123` | ADMIN |
+| `author@company.com` | `Author@123` | AUTHOR |
+| `approver@company.com` | `Approver@123` | APPROVER |
+
+> ⚠️ **Đổi mật khẩu ngay sau lần đăng nhập đầu tiên** qua menu **🔑 Đổi mật khẩu** ở sidebar.
+
+---
+
+## Cấu hình nâng cao
+
+### Chạy trên cổng khác
+
+```bash
+PORT=8080 node server.js
+```
+
+### Chạy như service (systemd — Linux)
+
+Tạo file `/etc/systemd/system/sop-generator.service`:
+
+```ini
+[Unit]
+Description=AI SOP Generator
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sop-generator
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+EnvironmentFile=/opt/sop-generator/.env
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl enable sop-generator
+sudo systemctl start sop-generator
+```
+
+### Chạy trên Windows như background process
+
+```powershell
+# Cài pm2 một lần
+npm install -g pm2
+
+# Khởi động
+cd C:\sop-generator
+pm2 start server.js --name sop-generator
+
+# Tự khởi động khi reboot
+pm2 save
+pm2 startup
+```
+
+---
+
+## Hướng dẫn sử dụng
+
+### Đăng nhập
+
+Truy cập `http://your-server:3000` → nhập email và mật khẩu.
+
+---
+
+### Tạo tài liệu SOP bằng AI
+
+1. Nhấn **"✨ Tạo SOP mới"** trên Dashboard hoặc chọn menu **Tạo tài liệu**
+2. **Bước 1** — Chọn loại: SOP / Work Instruction / Checklist / Training Guide
+3. **Bước 2** — Nhập tiêu đề, phòng ban, ngôn ngữ, đối tượng áp dụng
+4. **Bước 3** — Mô tả nội dung quy trình hoặc upload file tham khảo (DOCX / Excel)
+5. **Bước 4** — Xem trước kết quả AI, chỉnh sửa nếu cần
+6. **Bước 5** — Lưu dưới dạng bản nháp hoặc gửi phê duyệt ngay
+
+> Nếu chưa cấu hình Azure OpenAI, hệ thống tự động dùng **Mock AI** — tạo nội dung mẫu để demo và kiểm thử.
+
+---
+
+### Gửi phê duyệt
+
+1. Mở tài liệu ở trạng thái **DRAFT**
+2. Nhấn **"Gửi phê duyệt"**
+3. Xác nhận người phê duyệt (tự động lấy từ cài đặt phòng ban)
+4. Nhấn **"Xác nhận gửi"**
+
+> ⚠️ Phòng ban phải có ít nhất 1 người dùng với vai trò APPROVER được phân công tại **Cài đặt → Phòng ban**.
+
+---
+
+### Phê duyệt tài liệu _(dành cho APPROVER)_
+
+1. Vào menu **Phê duyệt** — xem danh sách yêu cầu đang chờ
+2. Nhấn vào yêu cầu để đọc nội dung tài liệu
+3. Chọn **"Phê duyệt"** hoặc **"Từ chối"** (bắt buộc nhập lý do khi từ chối)
+
+---
+
+### Xuất tài liệu
+
+Từ trang chi tiết tài liệu → nhấn **Xuất** → chọn:
+- **Word (.docx)** — tài liệu có định dạng đầy đủ
+- **Excel (.xlsx)** — bảng dữ liệu có cấu trúc
+
+---
+
+### Quản lý người dùng _(dành cho ADMIN)_
+
+**Cài đặt → Người dùng:**
+- Tạo tài khoản mới, gán vai trò
+- Bật / tắt quyền tạo tài liệu (`canCreateDocuments`) cho từng AUTHOR
+- Reset mật khẩu
+
+---
+
+### Quản lý phòng ban _(dành cho ADMIN)_
+
+**Cài đặt → Phòng ban:**
+- Tạo phòng ban với mã code (VD: `QC`, `PRD`, `WH`)
+- Phân công người dùng APPROVER cho từng phòng ban
+- Một phòng ban có thể có nhiều APPROVER
+
+---
+
+## Cập nhật phiên bản mới
+
+1. Dừng server đang chạy
+2. **Backup database** trước khi cập nhật:
+   ```bash
+   pg_dump sop_generator > backup_$(date +%Y%m%d).sql
+   ```
+3. Giải nén bản build mới vào thư mục cũ (ghi đè)
+4. **Giữ nguyên file `.env`** — không ghi đè file cấu hình
+5. Chạy migration nếu có thay đổi schema:
+   ```bash
+   node node_modules/.bin/prisma migrate deploy --schema=./prisma/schema.prisma
+   ```
+6. Khởi động lại server
+
+---
+
+## Xử lý sự cố
+
+### Server không khởi động được
+- Kiểm tra PostgreSQL đang chạy và `DATABASE_URL` đúng
+- Kiểm tra `AUTH_SECRET` đã được đặt (tối thiểu 32 ký tự)
+- Xem log lỗi khi chạy `node server.js`
+
+### Không đăng nhập được — lỗi "Internal Server Error"
+- Đảm bảo `AUTH_TRUST_HOST=true` có trong `.env`
+- Kiểm tra `AUTH_URL` trỏ đúng địa chỉ server (bao gồm cổng nếu không phải 80/443)
+
+### CSS / giao diện không hiển thị
+- Kiểm tra thư mục `.next/static/` và `public/` tồn tại trong package
+- Đây là dấu hiệu bản build bị thiếu file tĩnh
+
+### AI không tạo được nội dung
+- Kiểm tra `OPENAI_API_URL`, `CLIENT_ID`, `CLIENT_SECRET` đã đúng
+- Nếu server cần proxy: thêm `HTTPS_PROXY=http://proxy:port` vào `.env`
+- Nếu dùng self-signed cert: thêm `NODE_TLS_REJECT_UNAUTHORIZED=0`
+- Khi chưa cấu hình: hệ thống tự dùng Mock AI, không báo lỗi
