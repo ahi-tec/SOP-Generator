@@ -1,0 +1,3 @@
+{
+  "/(app)/generate/page": "app/(app)/generate/page.js"
+}
